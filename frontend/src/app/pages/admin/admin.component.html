@@ -1,0 +1,92 @@
+<div class="admin-container">
+  <h1 class="text-center text-light mb-5">Panel de Administración</h1>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card p-4 bg-dark text-light border-gold shadow-lg">
+        <h3 class="mb-4 text-gold">Nuevo Producto</h3>
+        
+        <div class="mb-3">
+          <label class="form-label">Nombre del Platillo</label>
+          <input type="text" [(ngModel)]="newProduct.nombre" class="form-control" placeholder="Ej. Latte Lunar">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <textarea [(ngModel)]="newProduct.descripcion" class="form-control" rows="2" placeholder="Breve descripción..."></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Precio (MXN)</label>
+          <input type="number" [(ngModel)]="newProduct.precio" class="form-control" placeholder="0.00">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Categoría</label>
+          <select [(ngModel)]="newProduct.categoria" class="form-select">
+            <option value="bebida">Bebida</option>
+            <option value="comida">Comida</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">URL de la Imagen</label>
+          <input type="text" [(ngModel)]="newProduct.url_imagen" class="form-control" placeholder="https://link-de-la-imagen.jpg">
+        </div>
+
+        <button class="btn btn-success w-100 fw-bold" (click)="saveProduct()">
+          AGREGAR A INVENTARIO
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="table-responsive bg-white rounded-4 p-4 shadow">
+        <h3 class="text-dark mb-4">Inventario Actual</h3>
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products; track product.id) {
+              <tr>
+                <td class="fw-bold">#{{ product.id }}</td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    @if (product.image) {
+                      <img [src]="product.image" width="40" height="40" class="rounded-circle me-2 object-fit-cover">
+                    }
+                    <span>{{ product.name }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="product.category === 'bebida' ? 'bg-info text-dark' : 'bg-warning text-dark'">
+                    {{ product.category | uppercase }}
+                  </span>
+                </td>
+                <td class="fw-bold">{{ product.price | currency:'MXN' }}</td>
+                <td class="text-center">
+                  <button class="btn btn-outline-danger btn-sm rounded-pill px-3" (click)="deleteProduct(product.id)">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="text-center py-5 text-muted">
+                  No hay productos en la base de datos o conectando con Render...
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+
+:host {
+  display: block;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #080808 100%) !important;
+  min-height: 100vh;
+}
+
+.container {
+  margin-top: 120px !important;
+  padding-bottom: 60px;
+}
+
+
+.card {
+  position: relative; 
+  background-color: #fdfdfd !important; 
+  border: none !important;
+  border-radius: 30px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6) !important;
+  padding: 50px !important;
+  overflow: visible !important; 
+  z-index: 1;
+}
+
+
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: -20px; 
+  right: -30px;  
+  width: 170px;  
+  height: 170px;
+  
+  
+  background-image: url('https://cdn-icons-png.flaticon.com/512/924/924514.png');
+  
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: -1;   
+  transform: rotate(15deg); 
+  transition: all 0.5s ease;
+
+
+  opacity: 0.25 !important; 
+  
+  filter: grayscale(100%) sepia(100%) saturate(100%) hue-rotate(10deg) opacity(0.8) !important;
+}
+
+
+.card:hover::after {
+  opacity: 0.4 !important; 
+  transform: rotate(0deg) scale(1.1); 
+  filter: grayscale(100%) sepia(100%) saturate(300%) hue-rotate(10deg) !important; 
+}
+
+h2 {
+  font-family: 'Playfair Display', serif !important;
+  color: #1a1a1a !important;
+  font-weight: 900;
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 40px !important;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #f1c40f; 
+  margin: 12px auto 0;
+  border-radius: 5px;
+}
+
+
+.form-control {
+  border: none !important;
+  border-bottom: 2px solid #eeeeee !important; 
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  padding: 15px 5px !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: #333333 !important;
+  transition: all 0.3s ease !important;
+}
+
+.form-control:focus {
+  box-shadow: none !important;
+  border-bottom: 2px solid #f1c40f !important; 
+  background-color: rgba(241, 196, 15, 0.02) !important;
+}
+
+.form-control::placeholder {
+  color: #bbbbbb;
+  font-size: 0.95rem;
+}
+
+
+.btn-dark {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 50px !important;
+  padding: 14px !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-top: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+  transition: all 0.4s ease !important;
+}
+
+.btn-dark:hover {
+  background-color: #f1c40f !important;
+  color: #000000 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(241, 196, 15, 0.3) !important;
+}
+
+
+.text-danger {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 5px;
+}

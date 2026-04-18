@@ -1,0 +1,18 @@
+.admin-container {
+  padding: 80px 20px;
+  background-color: #0c0c0c;
+  min-height: 100vh;
+}
+
+.border-gold {
+  border: 1px solid #f1c40f !important;
+}
+
+.table {
+  vertical-align: middle;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  color: #f1c40f;
+}

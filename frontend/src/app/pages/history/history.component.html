@@ -1,0 +1,31 @@
+<section class="history">
+  <h1>Historial de Pedidos</h1>
+
+  @if (orders.length === 0) {
+    <div class="text-center mt-5">
+      <p class="text-light fs-4">Aún no tienes pedidos registrados. ¡Anímate a comprar!</p>
+    </div>
+  }
+
+  @for (order of orders; track order.folio) {
+    <div class="order mb-4">
+      <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-3">
+        <h3 class="text-gold">Folio: #{{ order.folio }}</h3>
+        <span class="text-light">Recolección: {{ order.fecha | date:'longDate' }}</span>
+      </div>
+
+      <div class="productos-lista">
+        @for (item of order.productos; track item.id_platillo) {
+          <div class="d-flex justify-content-between mb-2">
+            <span>☕ {{ item.nombre }}</span>
+            <span class="fw-bold">{{ item.precio | currency:'MXN' }}</span>
+          </div>
+        }
+      </div>
+      
+      <div class="text-end mt-3 border-top border-secondary pt-2">
+        <h4 class="text-gold">Total: {{ order.total | currency:'MXN' }}</h4>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,19 @@
+<div class="card shadow-lg border-0 h-100 product-card">
+
+  <img 
+    [src]="product.image"
+    class="card-img-top clickable"
+    [routerLink]="['/product', product.id]">
+
+  <div class="card-body text-center">
+
+    <h5 class="fw-bold ">{{ product.name }}</h5>
+    <p class="text-muted">$ {{ product.price }}</p>
+
+    <button class="btn btn-dark w-100" (click)="addToCart()">
+      Agregar
+    </button>
+
+  </div>
+
+</div>

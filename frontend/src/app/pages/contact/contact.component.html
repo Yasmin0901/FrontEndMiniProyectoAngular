@@ -1,0 +1,60 @@
+<section class="container d-flex justify-content-center align-items-center mt-5">
+
+  <div class="card p-4 shadow-lg" style="width: 400px; border-radius: 15px;">
+
+    <h2 class="text-center mb-4"> Contáctanos</h2>
+
+    <form #formRef="ngForm" (ngSubmit)="send()">
+
+      <!-- NOMBRE -->
+      <div class="mb-3">
+        <input type="text"
+          name="name"
+          [(ngModel)]="name"
+          required minlength="3"
+          class="form-control"
+          placeholder="Nombre">
+
+        @if (formRef.controls['name']?.touched && formRef.controls['name']?.invalid) {
+          <small class="text-danger">Nombre inválido</small>
+        }
+      </div>
+
+      <!-- EMAIL -->
+      <div class="mb-3">
+        <input type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          class="form-control"
+          placeholder="Correo">
+
+        @if (formRef.controls['email']?.touched && formRef.controls['email']?.invalid) {
+          <small class="text-danger">Correo inválido</small>
+        }
+      </div>
+
+      <!-- MENSAJE -->
+      <div class="mb-3">
+        <textarea
+          name="message"
+          [(ngModel)]="message"
+          required minlength="10"
+          class="form-control"
+          placeholder="Mensaje">
+        </textarea>
+
+        @if (formRef.controls['message']?.touched && formRef.controls['message']?.invalid) {
+          <small class="text-danger">Mínimo 10 caracteres</small>
+        }
+      </div>
+
+      <button class="btn btn-dark w-100">
+        Enviar
+      </button>
+
+    </form>
+
+  </div>
+
+</section>

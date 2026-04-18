@@ -1,0 +1,47 @@
+<section class="container d-flex justify-content-center align-items-center" style="height: 80vh;">
+
+  <div class="card p-4 shadow-lg" style="width: 350px; border-radius: 15px;">
+
+    <h2 class="text-center mb-4">🌙 Midnight Login</h2>
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+
+      <div class="mb-3">
+        <input type="email"
+          class="form-control"
+          placeholder="Correo"
+          formControlName="email">
+
+        @if (form.controls.email.touched && form.controls.email.errors) {
+          <small class="text-danger">
+            Correo inválido
+          </small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <input type="password"
+          class="form-control"
+          placeholder="Contraseña"
+          formControlName="password">
+
+        @if (form.controls.password.touched && form.controls.password.errors) {
+          <small class="text-danger">
+            Contraseña inválida
+          </small>
+        }
+      </div>
+
+      <button class="btn btn-dark w-100 mt-2" [disabled]="cargando">
+        @if (cargando) {
+          <span>Conectando... ☕</span>
+        } @else {
+          <span>Entrar</span>
+        }
+      </button>
+
+    </form>
+
+  </div>
+
+</section>

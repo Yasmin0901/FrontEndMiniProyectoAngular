@@ -1,0 +1,107 @@
+
+.navbar-midnight {
+  position: absolute !important; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+  box-shadow: none !important;
+}
+
+
+.brand-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+
+.nav-link-custom {
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav-link-custom:hover {
+  color: #f1c40f !important; 
+}
+
+
+.btn-login {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #f1c40f; 
+  padding: 8px 25px;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+  text-decoration: none;
+}
+
+.btn-login:hover {
+  background: #f1c40f;
+  color: #332d29;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(241, 196, 15, 0.3);
+}
+
+
+@media (max-width: 991px) {
+  .navbar-midnight {
+    background: rgba(0, 0, 0, 0.9) !important;
+    position: relative !important;
+  }
+}
+
+.logo-box {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f1c40f; 
+  border-radius: 50%; 
+  background: rgba(241, 196, 15, 0.05); 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo-box span {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #f1c40f; 
+  line-height: 1;
+  margin-top: -2px; 
+}
+
+
+.navbar-brand:hover .logo-box {
+  background: #f1c40f;
+  transform: rotate(10deg);
+  box-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+}
+
+.navbar-brand:hover .logo-box span {
+  color: #1a1a1a; 
+}
+
+.brand-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #fff;
+  letter-spacing: 1px;
+}
